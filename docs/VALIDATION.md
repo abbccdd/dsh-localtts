@@ -1,4 +1,10 @@
-# Validation and release gate — 0.1.11
+# Validation and release gate — 0.1.12-rc.6
+
+## Harness 0.3 compatibility correction — 2026-12-15
+
+Harness 0.3 rejects the previous plugin manifest because its dsh-host-webserver peer range ended at 0.2. Its client also removed dsh-client-ui-settings-plugins, so simply extending the peer range would still leave the settings entry unavailable. Version 0.1.12-rc.6 adds 0.3 to the peer range and moves Local AI TTS controls into the shared settings.general.item slot provided by dsh-client-ui-settings-general. The slot exists in Harness 0.2 and 0.3.
+
+The official compatibility gate passed against complete Harness 0.2.2-rc.5 and 0.3.0-rc.2 packages with their matching conversation and settings-general UI packages. The release suite passed 112 Node tests, 57 client load/render checks, 6 bilingual checks and 14 Python adapter tests. Harness 0.3 real browser/model playback has not been exercised, so these results verify install-time contracts and UI registration structure rather than audio quality on every DSH release.
 
 ## Update and compatibility coverage — 2026-10-05
 

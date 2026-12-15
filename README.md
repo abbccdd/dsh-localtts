@@ -1,6 +1,6 @@
 # DeepSeek Harness Local AI TTS Plugin
 
-English | [简体中文](README.zh-CN.md) · Version **0.1.12-rc.5 release candidate** · MIT
+English | [简体中文](README.zh-CN.md) · Version **0.1.12-rc.6 release candidate** · MIT
 
 Read DeepSeek Harness assistant replies through a compatible local **HTTP API or JSONL worker**, with built-in launchers for **IndexTTS 2.5** and **GPT-SoVITS**. The user supplies the local service or existing Python/project/model configuration; the plugin sends one natural sentence per request and plays the returned audio.
 
@@ -34,7 +34,7 @@ Native Piper and GPT-SoVITS HTTP synthesis were verified. Kokoro, F5-TTS, VoxCPM
 
 ## Requirements and support
 
-Harness 0.1 (from `0.1.0-rc.6`, including `0.1.1-rc.2`) and 0.2 (from `0.2.0-rc.2`) share one plugin package. Compatibility uses public services and message selectors; 0.1 Session chunks and 0.2 Agent stream frames feed the same sentence player. The peer range retains an upper bound at the next minor family. Future breaking interfaces need validation before expanding it. See [validation boundaries](docs/VALIDATION.md).
+Harness 0.1 (from `0.1.0-rc.6`, including `0.1.1-rc.2`), 0.2 (from `0.2.0-rc.2`) and 0.3 (from `0.3.0-rc.2`) are supported. Local AI TTS settings appear as a collapsible row in General Settings. Official Host and UI package contracts are checked for 0.2.2-rc.5 and 0.3.0-rc.2. See [validation boundaries](docs/VALIDATION.md).
 
 - DeepSeek Harness web profile with `webServer`, `session/event` and client UI slots. Node.js 22+ and a browser with Web Audio.
 - A compatible local HTTP service, or an existing model installation with a worker implementing the [JSONL worker protocol](docs/PROCESS-WORKER-PROTOCOL.md).
@@ -52,7 +52,7 @@ Install the current GitHub source (also replaces an older installation and enabl
 dsh plugin --profile web add github:abbccdd/dsh-localtts
 ```
 
-The client bundle is committed, so this source needs no build script. Alternatively, download the package and SHA256 checksum from the [v0.1.12-rc.5 candidate release](https://github.com/abbccdd/dsh-localtts/releases/tag/v0.1.12-rc.5). The previous v0.1.11 archive does not contain the new universal or model-folder entries. Version 0.1.8 is incompatible with Harness 0.2. Restart Harness and refresh the browser after installation.
+The client bundle is committed, so this source needs no build script. Alternatively, download the package and SHA256 checksum from the [v0.1.12-rc.6 candidate release](https://github.com/abbccdd/dsh-localtts/releases/tag/v0.1.12-rc.6). The previous v0.1.11 archive does not contain the new universal or model-folder entries. Version 0.1.8 is incompatible with Harness 0.2. Restart Harness and refresh the browser after installation.
 
 For local development, install a checkout instead:
 
@@ -71,7 +71,7 @@ The settings page checks this repository's completed GitHub releases at most onc
 
 **Install update** requires confirmation and delegates to the installed DSH Market's update/restore operation. The market retains its running-agent guard, host compatibility validation and rollback. Restart Harness and refresh after installation; the loaded module does not pretend to change before restart. Local `file:` installations can restore to the catalog source after this repository is listed. Without the market, with a fixed release URL, or before catalog publication, use the displayed GitHub installation command (replace `web` for a custom profile). The plugin never independently replaces its own files or grants compatibility exemptions.
 
-If a host rejects the plugin before activation, its own update panel cannot run; use the independent market or CLI. Known Chat/Session message projections are detected by capability, with an explicit warning for unsupported shapes. Durable final-message reading remains available when transient frames are absent, although speech then starts after the reply completes. CI checks actual official 0.1.1-rc.2 / 0.2.0-rc.2 host packages and the moving `alpha` channel on each push. These checks detect contract changes; they cannot automatically adapt an arbitrary future API or replace real model/browser acceptance. The 0.3 boundary remains closed.
+If a host rejects the plugin before activation, its own update panel cannot run; use the independent market or CLI. CI checks official 0.1.1-rc.2, 0.2.0-rc.2 and 0.3.0-rc.2 host packages plus the moving `alpha` channel. Passing the host gate does not replace 0.3 browser and playback acceptance.
 
 ## Coexistence with the original plugin
 

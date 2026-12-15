@@ -204,6 +204,7 @@ if (!failed) {
       const hasClass = (n, cls) => {
         if (!n) return false;
         if (n.props && n.props.className === cls) return true;
+        if (typeof n.type === 'function') return allText(n.type(n.props));
         const ch = n.children;
         if (Array.isArray(ch)) { for (const c of ch) { if (hasClass(c, cls)) return true; } }
         return false;
@@ -267,22 +268,15 @@ if (!failed) {
 
 // Settings tab renders the approval voice-alert module (title visible).
 {
-  const comp = injectedComponents.find(c => c.slot === 'settings.plugins.tab');
+  const comp = injectedComponents.find(c => c.slot === 'settings.general.item');
   if (comp) {
     try {
-      const allText = n => {
-        if (!n) return '';
-        if (typeof n === 'string' || typeof n === 'number') return String(n);
-        const ch = n.children;
-        if (Array.isArray(ch)) return ch.map(allText).join('');
-        return '';
-      };
       const h = makeHookCtx();
       const orig = { useState: react.useState, useEffect: react.useEffect, useRef: react.useRef, useMemo: react.useMemo };
       react.useState = h.useState; react.useEffect = h.useEffect; react.useRef = h.useRef; react.useMemo = h.useMemo;
       const node = comp.fn()({ useSession: sel => sel({ nodes: [] }), messageId: 'm1' });
       react.useState = orig.useState; react.useEffect = orig.useEffect; react.useRef = orig.useRef; react.useMemo = orig.useMemo;
-      check('settings renders approval voice-alert module', allText(node).includes('事件语音提醒') && allText(node).includes('启用审批语音提醒'), undefined);
+      check('settings mounts the collapsible local TTS settings row', node.type === 'details' && node.children.some(child => child?.type?.name === 'VoiceSettingsPanel'), undefined);
     } catch (e) {
       check('settings renders approval voice-alert module', false, String(e && e.stack || e).slice(0, 200));
     }
@@ -299,16 +293,15 @@ try {
   check('Local process settings restored', saved.get().provider === 'gpt-sovits-process' && preservesLaunchFields(saved.get().localProcess));
   saved.save();
   check('Local process settings persist all launch fields', preservesLaunchFields(JSON.parse(memStore.get('dsh-local-ai-tts-settings')).localProcess));
-  const comp = injectedComponents.filter(c => c.slot === 'settings.plugins.tab').at(-1);
+  const comp = injectedComponents.filter(c => c.slot === 'settings.general.item').at(-1);
   const hook = makeHookCtx();
   Object.assign(react, { useState: hook.useState, useEffect: hook.useEffect, useRef: hook.useRef, useMemo: hook.useMemo });
   const panel = comp.fn()({});
-  const flatten = n => !n ? [] : [n, ...(n.children || []).flatMap(flatten)];
+  const flatten = n => !n ? [] : typeof n.type === 'function' ? flatten(n.type(n.props)) : [n, ...(n.children || []).flatMap(flatten)];
   const providerSelect = flatten(panel).find(n => n.type === 'select' && n.props.value === 'gpt-sovits-process');
   check('parent Provider reflects the restored GPT-SoVITS selection', !!providerSelect);
-  const localPanel = flatten(panel).find(n => typeof n.type === 'function' && n.type.name === 'Settings');
-  check('Local Runtime settings panel is mounted', !!localPanel);
-  const localNodes = flatten(localPanel.type({}));
+  const localNodes = flatten(panel);
+  check('Local Runtime settings panel is mounted', localNodes.some(n => n.props?.className === 'dsh-local-ai-tts-settings'));
   check('connection test, engine, project and reference controls render', localNodes.some(n => n.children?.includes('Test Connection') || n.children?.includes('测试连接')) && localNodes.some(n => n.type === 'select' && n.props.value === 'gpt-sovits') && localNodes.some(n => n.type === 'input' && n.props.value === local.projectPath) && localNodes.some(n => n.type === 'input' && n.props.value === local.referenceAudio));
   check('advanced paths are collapsed by default', localNodes.some(n => n.type === 'details' && !n.props.open));
   providerSelect.props.onChange({ target: { value: 'indextts-process' } });

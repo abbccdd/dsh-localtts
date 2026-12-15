@@ -159,10 +159,10 @@ function logErr(msg){
 
 /* off */
 seedSettings({autoRead:false, provider:'indextts-process', localProcess:{engine:'indextts', voice:'default'}});
-evalClient(); renderSlot('settings.plugins.tab', document.querySelector('.slot-settings[data-provider=local-runtime]'));
+evalClient(); renderSlot('settings.general.item', document.querySelector('.slot-settings[data-provider=local-runtime]'));
 
 seedSettings({autoRead:false, provider:'gpt-sovits-process', localProcess:{engine:'gpt-sovits', voice:'default'}});
-evalClient(); renderSlot('settings.plugins.tab', document.querySelector('.slot-settings[data-provider=gpt-sovits-process]'));
+evalClient(); renderSlot('settings.general.item', document.querySelector('.slot-settings[data-provider=gpt-sovits-process]'));
 
 seedSettings({autoRead:false, provider:'edge-tts', voice:'zh-CN-XiaoxuanNeural'});
 evalClient(); renderSlot('conversation.input.left', document.querySelector('.slot-input[data-state=off]'));
@@ -173,11 +173,11 @@ evalClient(); renderSlot('conversation.input.left', document.querySelector('.slo
 
 /* settings edge */
 seedSettings({autoRead:false, provider:'edge-tts', voice:'zh-CN-XiaoxuanNeural'});
-evalClient(); renderSlot('settings.plugins.tab', document.querySelector('.slot-settings[data-provider=edge]'));
+evalClient(); renderSlot('settings.general.item', document.querySelector('.slot-settings[data-provider=edge]'));
 
 /* settings rvc (shows onboarding) */
 seedSettings({autoRead:false, provider:'rvc', voice:'zh-CN-XiaoxuanNeural', rvc:{model:'C:/rvc/model.pth',index:'C:/rvc/model.index',f0UpKey:-2,indexRate:0.75,protect:0.33}});
-evalClient(); renderSlot('settings.plugins.tab', document.querySelector('.slot-settings[data-provider=rvc]'));
+evalClient(); renderSlot('settings.general.item', document.querySelector('.slot-settings[data-provider=rvc]'));
 </script>
 </body></html>
 `;

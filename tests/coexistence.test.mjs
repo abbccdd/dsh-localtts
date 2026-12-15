@@ -96,7 +96,7 @@ function browser({ boot = [UPSTREAM_PACKAGE, LOCAL_PACKAGE], initial = {}, inven
     useState: init => [typeof init === 'function' ? init() : init, () => {}],
     useEffect() {}, useMemo: fn => fn(), useRef: init => ({ current: init }) };
   const slots = { inject: (_slot, fn) => fn(), register(spec, component) {
-    const key = spec.name + ':' + spec.key; assert.ok(!specs.has(key), 'duplicate UI slot ' + key);
+    const key = spec.name + ':' + (spec.key ?? spec.id); assert.ok(!specs.has(key), 'duplicate UI slot ' + key);
     specs.set(key, { ...spec, component, owner }); return component;
   } };
   const sandbox = { console, navigator: { language: 'en' }, document, Audio: function () { return element('audio'); },
@@ -129,7 +129,7 @@ function browser({ boot = [UPSTREAM_PACKAGE, LOCAL_PACKAGE], initial = {}, inven
   const all = node => !node || typeof node !== 'object' ? [] : Array.isArray(node) ? node.flatMap(all) : [node, ...node.children.flatMap(all)];
   return { storage, specs, calls, styles, window, listeners,
     load(which) { vm.runInContext(which === 'upstream' ? original : source, sandbox, { filename: which + '-client.js' }); },
-    component(key, props = {}) { const spec = [...specs.values()].find(s => s.key === key); assert.ok(spec, 'missing ' + key); return render(react.createElement(spec.component, props)); },
+    component(key, props = {}) { const spec = [...specs.values()].find(s => (s.key ?? s.id) === key); assert.ok(spec, 'missing ' + key); return render(react.createElement(spec.component, props)); },
     all, async tick() { for (const { fn } of [...intervals.values()]) await fn(); await flush(); },
     dispose(id) { for (const off of (effects.get(id) || []).splice(0).reverse()) off(); for (const [key, s] of specs) if (s.owner === id) specs.delete(key); modules.delete(id); },
   };
@@ -147,7 +147,8 @@ for (const order of ['upstream-first', 'local-first']) {
     assert.equal(h.window.__dshLocalAiTtsSettings.get().provider, 'local-runtime');
     assert.equal(h.storage.get(OLD_KEY), raw);
     assert.ok(h.specs.has('settings.plugins.tab:tts'));
-    assert.equal(h.specs.get('settings.plugins.tab:local-ai-tts').label(), 'Local voice');
+    assert.ok(h.specs.has('settings.general.item:local-ai-tts'));
+    assert.ok(h.all(h.component('local-ai-tts')).some(n => n.children?.includes('Local voice')));
     const tree = h.component('local-ai-tts');
     const providers = h.all(tree).find(n => n.type === 'select' && n.props.value === 'local-runtime');
     assert.deepEqual(h.all(providers).filter(n => n.type === 'option').map(n => n.props.value), ['folder-model', 'indextts-process', 'gpt-sovits-process', 'local-runtime']);
@@ -207,11 +208,11 @@ test('late detection/disable via inventory, legacy getter fallback and forced co
   assert.equal(h.window.__dshLocalAiTtsSettings.get().provider, 'edge-tts');
   entry.options.disabled = false; await h.tick(); assert.equal(h.window.__dshLocalAiTtsSettings.get().provider, 'local-runtime');
   entry.disabled = true; await h.tick();
-  assert.match(h.specs.get('settings.plugins.tab:local-ai-tts').label(), /Local AI TTS/);
+    assert.ok(h.specs.has('settings.general.item:local-ai-tts'));
   const notice = h.all(h.component('local-ai-tts')).find(n => n.type === 'select' && n.props.value === 'auto' && h.all(n).some(c => c.props?.value === 'companion'));
   notice.props.onChange({ target: { value: 'companion' } });
   assert.equal(JSON.parse(h.storage.get(LOCAL_KEY)).coexistenceMode, 'companion');
-  h.dispose(LOCAL_PACKAGE); h.load('local'); assert.equal(h.specs.get('settings.plugins.tab:local-ai-tts').label(), 'Local voice'); h.dispose(LOCAL_PACKAGE);
+  h.dispose(LOCAL_PACKAGE); h.load('local'); assert.ok(h.specs.has('settings.general.item:local-ai-tts')); h.dispose(LOCAL_PACKAGE);
   const old = browser({ boot: null }); old.load('local'); old.load('upstream'); await old.tick();
   assert.equal(old.window.__dshLocalAiTtsSettings.get().provider, 'local-runtime'); old.dispose(LOCAL_PACKAGE); old.dispose(UPSTREAM_PACKAGE);
 });

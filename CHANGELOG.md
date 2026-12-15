@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.12-rc.6 — 2026-12-15
+
+- Support Harness 0.3 and expose Local AI TTS settings in the shared General settings section, which is present in Harness 0.2 and 0.3.
+- Verify the official 0.2.2-rc.5 and 0.3.0-rc.2 Host and client UI package contracts.
+
 ## 0.1.12-rc.5 — 2026-10-24
 
 - Keep universal HTTP/JSONL integration and add a model-folder entry with Host folder browsing, bounded metadata recognition, preset voice discovery, saved reference voices and explicit load/unload controls.

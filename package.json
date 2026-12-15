@@ -1,7 +1,7 @@
 {
   "name": "@dsh-external/dsh-plugin-local-ai-tts",
   "description": "Local TTS playback for DeepSeek Harness: universal HTTP/JSONL plus IndexTTS and GPT-SoVITS launchers",
-  "version": "0.1.12-rc.5",
+  "version": "0.1.12-rc.6",
   "author": "abbccdd",
   "repository": {
     "type": "git",
@@ -43,13 +43,13 @@
       "platform": "web",
       "inject": [
         "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-settings-plugins"
+        "@deepseek-ai/dsh-client-ui-settings-general"
       ]
     }
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh-host-webserver": "^0.1.0-rc.6 || ^0.1.1-rc.0 || ^0.2.0-rc.2",
+    "@deepseek-ai/dsh-host-webserver": "^0.1.0-rc.6 || ^0.1.1-rc.0 || ^0.2.0-rc.2 || ^0.3.0-alpha.1",
     "react": "^18.2.0"
   },
   "files": [

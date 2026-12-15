@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        host: ['0.1.1-rc.2', '0.2.0-rc.2', 'alpha']
+        host: ['0.1.1-rc.2', '0.2.0-rc.2', '0.2.2-rc.5', '0.3.0-alpha.1', '0.3.0-rc.2', 'alpha']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,7 +26,7 @@ jobs:
         # peers are installed; the public gate and generation checks run below.
         run: |
           mkdir -p "$RUNNER_TEMP/host-contract"
-          pnpm add --ignore-scripts --dir "$RUNNER_TEMP/host-contract" "@deepseek-ai/dsh@${{ matrix.host }}"
+          pnpm add --ignore-scripts --dir "$RUNNER_TEMP/host-contract" "@deepseek-ai/dsh@${{ matrix.host }}" "@deepseek-ai/dsh-client-ui-conversation@${{ matrix.host }}" "@deepseek-ai/dsh-client-ui-settings-general@${{ matrix.host }}"
       - name: Check actual host compatibility and public contracts
         run: node tools/check-host-contract.mjs "$RUNNER_TEMP/host-contract/node_modules/@deepseek-ai/dsh/package.json"
   test:
