@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.12-rc.7 — 2026-12-29
+
+- Support the DSH 0.4 Web host starting at 0.4.0-rc.1. Update the plugin before upgrading DSH so the old manifest does not block activation.
+- Read settled assistant messages from the 0.4 Chat node store. Keep earlier array projections and skip hidden rows, transient chunks and duplicate turn footers.
+- Check the published Chat types, UI slots and assistant stream events in CI. Add regression tests for message selection and the read-aloud button.
+
 ## 0.1.12-rc.6 — 2026-12-15
 
 - Support Harness 0.3 and expose Local AI TTS settings in the shared General settings section, which is present in Harness 0.2 and 0.3.

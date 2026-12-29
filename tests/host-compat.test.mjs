@@ -30,6 +30,25 @@ test('a missing Chat legacy projection uses a public nodes snapshot or reports a
   assert.equal(selector({ useChat: fn => fn({ newerMessageStore: {} }) }).length, 0);
 });
 
+test('0.4 live Chat store exposes only visible durable replies and updates without replacing the store', () => {
+  const step = finalNode => ({ kind: 'assistant-step', visibility: 'visible', data: { finalNode } });
+  let rows = [
+    step(messages[0]), step(undefined), step({ kind: 'assistant', seq: 2, blocks: [] }),
+    { ...step({ ...messages[0], messageId: 'hidden' }), visibility: 'hidden' },
+    { kind: 'turn-tail', data: { closing: { finalNode: messages[0] } } },
+  ];
+  const snapshot = { nodes: { values: () => rows } };
+  const props = { useChat: select => select(snapshot) };
+  const first = selector(props);
+  assert.deepEqual([...first], messages);
+  assert.equal(selector(props), first, 'React selectors need a stable snapshot');
+  const next = { ...messages[0], messageId: 'm2', seq: 3 };
+  rows = [step(next), ...rows];
+  assert.deepEqual([...selector(props)], [next, ...messages]);
+  rows = [];
+  assert.equal(selector(props).length, 0);
+});
+
 function runtime(t) {
   const requests = [];
   const service = new LocalRuntimeService({ providerFactory: () => ({

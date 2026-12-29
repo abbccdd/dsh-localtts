@@ -1,4 +1,12 @@
-# Validation and release gate — 0.1.12-rc.6
+# Validation and release gate — 0.1.12-rc.7
+
+## Harness 0.4 compatibility — 2026-12-29
+
+The official 0.4.0-rc.1 evaluator rejected rc.6's webserver peer range. The old selector also returned an empty list for the 0.4 Chat snapshot. The replacement reads visible assistant-step final messages from ChatNodeStore.values() and caches the projection by the published array. It retains the 0.1–0.3 selectors.
+
+The rc.7 manifest passed the unmodified evaluator on 0.3.0-rc.4, 0.4.0-rc.1, 0.4.0-rc.2 and 0.4.1-alpha.1. The 0.4 checks also inspect the Chat store, slots and stream types.
+
+In an isolated DSH 0.4.0-rc.2 Web profile, the packaged plugin loaded in Chrome. Piper (zh_CN-huayan-medium) synthesized the settings trial and two separate replies from an imported synthetic conversation. Each read request matched its selected message. All three Web Audio buffers had nonzero samples and reached the ended event with output muted. Auto Read toggled on and off. Automated tests cover streamed replies and duplicate suppression. No live model conversation or listening assessment was used.
 
 ## Harness 0.3 compatibility correction — 2026-12-15
 

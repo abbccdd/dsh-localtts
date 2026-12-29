@@ -1,6 +1,6 @@
 # DeepSeek Harness Local AI TTS Plugin
 
-[English](README.md) | 简体中文 · **v0.1.12-rc.6 发布候选版** · MIT
+[English](README.md) | 简体中文 · **v0.1.12-rc.7 发布候选版** · MIT
 
 为 DeepSeek Harness 增加按协议配置的本地 **HTTP API / JSONL worker** 入口，并保留 **IndexTTS 2.5** 和 **GPT-SoVITS** 内置启动器。用户提供兼容的本地服务或已有 Python/项目/模型配置，插件逐句发送文本并在浏览器播放音频。合成、播放与 Harness 消息生成独立进行。
 
@@ -34,7 +34,7 @@ Piper、GPT-SoVITS 已完成原生 HTTP 合成验证；Kokoro、F5-TTS、VoxCPM1
 
 ## 支持范围与要求
 
-支持 Harness 0.1（从 `0.1.0-rc.6` 起，包括 `0.1.1-rc.2`）、0.2（从 `0.2.0-rc.2` 起）和 0.3（从 `0.3.0-rc.2` 起）。本地 AI TTS 设置现在显示为「常规」设置中的可折叠项目。CI 会分别检查 0.2.2-rc.5 和 0.3.0-rc.2 的官方宿主及客户端 UI 模块。详见[验证记录](docs/VALIDATION.md)。
+支持 Harness 0.1（从 `0.1.0-rc.6` 起）、0.2（从 `0.2.0-rc.2` 起）、0.3（从 `0.3.0-rc.2` 起）和 0.4（从 `0.4.0-rc.1` 起）。**使用 DSH 0.4 请先升级插件到 `0.1.12-rc.7` 或更高版本。** 已在 0.4.0-rc.2 网页端用 Piper 验证试听和逐条朗读。详见[验证记录](docs/VALIDATION.md)。
 
 - DeepSeek Harness web profile，提供 `webServer`、`session/event` 和客户端 UI slots；Node.js 22+，浏览器支持 Web Audio。
 - 兼容的本地 HTTP 服务，或已有模型安装及实现 [JSONL worker 协议](docs/PROCESS-WORKER-PROTOCOL.md) 的命令。
@@ -52,7 +52,7 @@ Piper、GPT-SoVITS 已完成原生 HTTP 合成验证；Kokoro、F5-TTS、VoxCPM1
 dsh plugin --profile web add github:abbccdd/dsh-localtts
 ```
 
-源码已包含编译后的客户端文件，无需运行构建脚本。也可从 [v0.1.12-rc.6 候选版](https://github.com/abbccdd/dsh-localtts/releases/tag/v0.1.12-rc.6)下载对应安装包和 SHA256 校验文件。上一版 v0.1.11 不包含新增通用接口及文件夹入口；0.1.8 不兼容 Harness 0.2。安装后重启 Harness 并刷新浏览器。
+源码已包含编译后的客户端文件，无需运行构建脚本。也可从 [v0.1.12-rc.7 候选版](https://github.com/abbccdd/dsh-localtts/releases/tag/v0.1.12-rc.7)下载对应安装包和 SHA256 校验文件。上一版 v0.1.11 不包含新增通用接口及文件夹入口；0.1.8 不兼容 Harness 0.2。安装后重启 Harness 并刷新浏览器。
 
 本地开发时，也可以安装工作区目录：
 
@@ -71,11 +71,11 @@ dsh web
 
 点击 **更新安装** 并确认后，由已安装的 DSH 插件市场执行更新，保留市场的运行中 Agent 检查、宿主兼容检查和回滚。安装后需要重启 Harness 并刷新页面，正在运行的旧模块不会假装已切换版本。市场收录后，本地 `file:` 安装可恢复到线上来源。没有市场、使用固定 Release 地址或目录尚未收录时，请执行面板中的 GitHub 安装命令；自定义 profile 请替换 `web`。插件不会独立覆盖自身文件，也不会自动绕过兼容限制。
 
-如果宿主在加载前拒绝插件，插件自己的更新面板也无法运行，此时需要独立市场或 CLI 更新。CI 检查官方 0.1.1-rc.2、0.2.0-rc.2、0.3.0-rc.2 和持续变化的 `alpha` 通道宿主包。通过宿主兼容门不等于完成 0.3 浏览器及朗读验收。
+如果已经升级到 DSH 0.4，旧版插件可能无法加载，更新面板也就不会出现。请在独立插件市场更新，或执行上面的 GitHub 安装命令，然后重启 DSH 并刷新网页。固定版本的本地安装包需要手动替换。
 
 ## 配置本地进程（IndexTTS 2.5 / GPT-SoVITS）
 
-打开 **设置 → 插件 → 语音 · 本地 AI 语音**，正常安装只需处理三项：
+打开 **设置 → 常规 → 本地 AI TTS**，展开设置项后填写以下三项。
 
 1. **引擎**：选择 IndexTTS 2.5 或 GPT-SoVITS。
 2. **项目文件夹**：粘贴已有安装的完整目录，离开输入框时自动查找，也可点击 **自动查找文件**。支持项目根目录，以及常见的外层整合包目录。IndexTTS 与 GPT-SoVITS 分别保存自己的项目、模型和角色配置；切换回来会恢复之前填写的路径，不会把另一引擎的路径带过来。

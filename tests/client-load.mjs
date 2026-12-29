@@ -190,6 +190,25 @@ if (!failed) {
   }
 }
 
+// A 0.4 message action must address its own settled reply, never a different row.
+{
+  const mount = injectedComponents.find(c => c.slot === 'conversation.chat.assistant-actions').fn();
+  const h = makeHookCtx();
+  const original = { ...react };
+  Object.assign(react, { useState: h.useState, useEffect: h.useEffect, useRef: h.useRef, useMemo: h.useMemo });
+  const rows = [{ kind: 'assistant-step', visibility: 'visible', data: { finalNode: {
+    kind: 'assistant', seq: 4, messageId: 'm4', blocks: [{ kind: 'text', text: '你好。' }],
+  } } }];
+  const action = messageId => {
+    h.reset();
+    return mount({ messageId, useChat: select => select({ nodes: { values: () => rows } }) })
+      .children.find(n => n?.props?.className === 'dsh-local-ai-tts-action');
+  };
+  check('0.4 read-aloud button enabled for its own message', !action('m4').props.disabled);
+  check('0.4 read-aloud button disabled for missing message', action('m5').props.disabled === true);
+  Object.assign(react, original);
+}
+
 // P2-1: auto-read toggle is now a labeled pill (headphones + dot), distinct
 // from a mic/speaker — verifies the reworked element structure renders.
 {
